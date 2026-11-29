@@ -350,6 +350,16 @@ function shuffleArray<T>(items: readonly T[]): T[] {
   return result;
 }
 
+type CertIssuer = 'AI Cebu' | 'Anthropic' | 'Kaggle' | 'SoloLearn' | 'Huawei';
+
+function getIssuerKey(issuer: string): CertIssuer {
+  if (issuer.includes('AI Cebu')) return 'AI Cebu';
+  if (issuer === 'Kaggle') return 'Kaggle';
+  if (issuer === 'SoloLearn') return 'SoloLearn';
+  if (issuer.startsWith('Huawei')) return 'Huawei';
+  return 'Anthropic';
+}
+
 function generateRandomizedCertRow(): (typeof CERTIFICATES)[0][] {
   const aiCebu = shuffleArray(CERTIFICATES.filter(c => c.issuer.includes('AI Cebu')));
   const kaggle = shuffleArray(CERTIFICATES.filter(c => c.issuer === 'Kaggle'));
@@ -414,6 +424,36 @@ export const Sections: React.FC = () => {
   const [certRow1, certRow2] = useMemo(() => {
     return [generateRandomizedCertRow(), generateRandomizedCertRow()];
   }, []);
+
+  // Issuer filter: empty set = show all. Clicking an issuer while all are shown isolates it;
+  // further clicks add/remove issuers; emptying the set resets to all.
+  const [activeIssuers, setActiveIssuers] = useState<Set<CertIssuer>>(new Set());
+
+  const toggleIssuer = (issuer: CertIssuer) => {
+    setActiveIssuers(prev => {
+      const next = new Set(prev);
+      if (next.has(issuer)) next.delete(issuer);
+      else next.add(issuer);
+      return next;
+    });
+  };
+
+  const filterCerts = (row: (typeof CERTIFICATES)[0][]) =>
+    activeIssuers.size === 0 ? row : row.filter(c => activeIssuers.has(getIssuerKey(c.issuer)));
+
+  // Repeat the (possibly short) row so each half of the marquee is wider than the viewport,
+  // keeping the -50% loop animation seamless. Always an even number of copies.
+  const buildMarquee = (row: (typeof CERTIFICATES)[0][]) => {
+    const filtered = filterCerts(row);
+    if (filtered.length === 0) return [];
+    const reps = Math.max(1, Math.ceil(10 / filtered.length));
+    const half = Array.from({ length: reps }, () => filtered).flat();
+    return [...half, ...half];
+  };
+
+  const visibleCount = activeIssuers.size === 0
+    ? CERTIFICATES.length
+    : CERTIFICATES.filter(c => activeIssuers.has(getIssuerKey(c.issuer))).length;
 
   useGSAP(() => {
     const horizontalContainer = horizontalContainerRef.current;
@@ -567,7 +607,7 @@ export const Sections: React.FC = () => {
                 <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-2 block">A. Background</span>
                 <p className="text-sm md:text-base font-medium text-fg-muted leading-snug">
                   AI Engineer &amp; Full-Stack Developer. I bridge the gap
-                  between cutting-edge AI technology and real-world business needs — from agentic
+                  between cutting-edge AI technology and real-world business needs, from agentic
                   automation pipelines with n8n, OpenClaw, and Claude AI, to production-grade
                   web &amp; mobile applications.
                 </p>
@@ -579,8 +619,8 @@ export const Sections: React.FC = () => {
                 <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-2 block">B. Expertise</span>
                 <p className="text-sm md:text-base font-medium text-fg-muted leading-snug">
                   LLM integration, prompt engineering, chatbot &amp; RAG systems,
-                  hardware-software systems (RFID/IoT), and modern React ecosystems —
-                  thriving at the intersection of technology and human impact.
+                  hardware-software systems (RFID/IoT), and modern React ecosystems.
+                  Thriving at the intersection of technology and human impact.
                 </p>
               </div>
 
@@ -717,37 +757,46 @@ export const Sections: React.FC = () => {
               Credentials / Certifications
             </span>
             <span className="text-[10px] uppercase tracking-[0.25em] font-bold text-fg-subtle">
-              {CERTIFICATES.length} Verified
+              {activeIssuers.size === 0 ? `${CERTIFICATES.length} Verified` : `${visibleCount} of ${CERTIFICATES.length} Shown`}
             </span>
-            {/* Issuer legend — 2 columns to keep height compact */}
-            <div className="grid grid-cols-2 gap-x-3 gap-y-2 mt-3">
-              {/* AI Cebu — green Award */}
-              <div className="flex items-center gap-1.5">
-                <Award className="w-3 h-3 shrink-0" style={{ color: '#22c55e' }} />
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-fg-subtle">AI Cebu</span>
-              </div>
-              {/* Anthropic — A logo */}
-              <div className="flex items-center gap-1.5">
-                <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3 shrink-0" aria-hidden="true" style={{ color: '#D4A27F' }}>
-                  <path d="M13.827 3.52h3.603L24 20.48h-3.603l-6.57-16.96zm-7.258 0H10.172L16.742 20.48H13.14L11.06 15.14H5.532l-2.078 5.34H0L6.57 3.52zm4.132 8.69L8.283 6.27l-2.418 5.94h4.84z" fill="currentColor" />
-                </svg>
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-fg-subtle">Anthropic</span>
-              </div>
-              {/* Kaggle */}
-              <div className="flex items-center gap-1.5">
-                <SiKaggle className="w-3 h-3 shrink-0" style={{ color: '#20BEFF' }} />
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-fg-subtle">Kaggle</span>
-              </div>
-              {/* SoloLearn */}
-              <div className="flex items-center gap-1.5">
-                <SiSololearn className="w-3 h-3 shrink-0" style={{ color: '#149EF2' }} />
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-fg-subtle">SoloLearn</span>
-              </div>
-              {/* Huawei */}
-              <div className="flex items-center gap-1.5">
-                <SiHuawei className="w-3 h-3 shrink-0" style={{ color: '#CF0A2C' }} />
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-fg-subtle">Huawei</span>
-              </div>
+            {/* Issuer legend — click to choose which certificates show */}
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1 mt-3">
+              {([
+                ['AI Cebu', '#22c55e', <Award key="i" className="w-3 h-3 shrink-0" style={{ color: '#22c55e' }} />],
+                ['Anthropic', '#D4A27F', (
+                  <svg key="i" viewBox="0 0 24 24" fill="none" className="w-3 h-3 shrink-0" aria-hidden="true" style={{ color: '#D4A27F' }}>
+                    <path d="M13.827 3.52h3.603L24 20.48h-3.603l-6.57-16.96zm-7.258 0H10.172L16.742 20.48H13.14L11.06 15.14H5.532l-2.078 5.34H0L6.57 3.52zm4.132 8.69L8.283 6.27l-2.418 5.94h4.84z" fill="currentColor" />
+                  </svg>
+                )],
+                ['Kaggle', '#20BEFF', <SiKaggle key="i" className="w-3 h-3 shrink-0" style={{ color: '#20BEFF' }} />],
+                ['SoloLearn', '#149EF2', <SiSololearn key="i" className="w-3 h-3 shrink-0" style={{ color: '#149EF2' }} />],
+                ['Huawei', '#CF0A2C', <SiHuawei key="i" className="w-3 h-3 shrink-0" style={{ color: '#CF0A2C' }} />],
+              ] as [CertIssuer, string, React.ReactNode][]).map(([name, color, icon]) => {
+                const active = activeIssuers.has(name);
+                const dimmed = activeIssuers.size > 0 && !active;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleIssuer(name)}
+                    className="hover-trigger flex items-center gap-1.5 py-1 -mx-1 px-1 cursor-pointer transition-opacity duration-200 text-left"
+                    style={{ opacity: dimmed ? 0.35 : 1, boxShadow: active ? `inset 0 -2px 0 ${color}` : undefined }}
+                  >
+                    {icon}
+                    <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-fg-subtle">{name}</span>
+                  </button>
+                );
+              })}
+              {activeIssuers.size > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setActiveIssuers(new Set())}
+                  className="hover-trigger text-[9px] uppercase tracking-[0.2em] font-bold text-accent text-left cursor-pointer py-1"
+                >
+                  Show all
+                </button>
+              )}
             </div>
           </div>
           <div className="col-span-12 md:col-span-9 overflow-hidden py-6 flex flex-col justify-center gap-3">
@@ -797,11 +846,11 @@ export const Sections: React.FC = () => {
                 <>
                   {/* Row 1 — scrolls left */}
                   <div className="cert-marquee-row flex whitespace-nowrap">
-                    {[...certRow1, ...certRow1].map((cert, i) => renderPill(cert, `r1-${i}-${cert.title}`))}
+                    {buildMarquee(certRow1).map((cert, i) => renderPill(cert, `r1-${i}-${cert.title}`))}
                   </div>
                   {/* Row 2 — scrolls right */}
                   <div className="cert-marquee-row-reverse flex whitespace-nowrap">
-                    {[...certRow2, ...certRow2].map((cert, i) => renderPill(cert, `r2-${i}-${cert.title}`))}
+                    {buildMarquee(certRow2).map((cert, i) => renderPill(cert, `r2-${i}-${cert.title}`))}
                   </div>
                 </>
               );
@@ -1056,7 +1105,7 @@ export const Sections: React.FC = () => {
               </h2>
               <p className="mt-8 max-w-lg text-base md:text-lg font-medium text-fg-muted leading-snug">
                 Currently building AI-powered features and backend systems as an AI Engineer at
-                Polaris — always open to discussing new innovations and collaborations.
+                Polaris. Always open to discussing new innovations and collaborations.
               </p>
             </div>
           </div>

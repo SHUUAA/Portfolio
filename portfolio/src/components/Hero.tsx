@@ -208,14 +208,14 @@ export const Hero: React.FC = () => {
           <div className="hidden md:flex flex-col gap-4 mt-8 md:mt-12 lg:mt-16 max-w-[320px] lg:max-w-[420px] z-10">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent">Who I Am</span>
             <p className="text-lg md:text-xl font-medium leading-snug text-fg-muted">
-              AI Engineer &amp; Full-Stack Developer crafting intelligent systems — from agentic automation pipelines to production-grade web &amp; mobile applications.
+              AI Engineer &amp; Full-Stack Developer crafting intelligent systems, from agentic automation pipelines to production-grade web &amp; mobile applications.
             </p>
             <div className="w-16 h-[3px] bg-accent mt-1" />
           </div>
         </div>
 
         {/* Right column — Lanyard */}
-        <div className="col-span-12 md:col-span-6 col-start-1 md:col-start-7 row-start-2 md:row-start-1 z-20 flex relative items-start justify-center md:justify-end mt-8 md:-mt-8 pl-0 md:pl-6 overflow-visible">
+        <div className="col-span-12 md:col-span-6 col-start-1 md:col-start-7 row-start-2 md:row-start-1 z-20 flex relative items-start justify-center md:justify-end pointer-events-none mt-8 md:-mt-8 pl-0 md:pl-6 overflow-visible">
           <div ref={compositionRef} className="relative w-full max-w-[340px] md:max-w-[480px] h-[460px] md:h-[600px] md:-mr-20">
             <Lanyard
               position={[0, 0, 11.5]}
@@ -228,7 +228,7 @@ export const Hero: React.FC = () => {
             {/* Drag me hint */}
             <div
               ref={dragHintRef}
-              className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 pointer-events-none select-none transition-opacity duration-300 ${isDragging ? 'opacity-0' : ''}`}
+              className={`absolute -bottom-6 md:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 pointer-events-none select-none transition-opacity duration-300 ${isDragging ? 'opacity-0' : ''}`}
               style={isDragging ? { opacity: 0 } : undefined}
             >
               <Grab className="w-3 h-3 text-fg-subtle" strokeWidth={2} />
@@ -247,10 +247,10 @@ export const Hero: React.FC = () => {
           </p>
         </div>
 
-        <div className="col-span-12 md:col-span-5 mt-6 md:mt-0 md:pl-8 md:border-l-2 md:border-border flex flex-col gap-2">
+        <div className="col-span-12 md:col-span-5 mt-6 md:mt-0 md:pl-8 md:pr-8 md:border-l-2 md:border-border flex flex-col gap-2">
           <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent">B. Statement</span>
           <p className="text-sm md:text-base font-medium leading-snug text-fg-muted max-w-prose">
-            Building intelligent systems that bridge AI and real-world business needs — from agentic
+            Building intelligent systems that bridge AI and real-world business needs, from agentic
             automation pipelines to full-stack web &amp; mobile applications.
           </p>
         </div>

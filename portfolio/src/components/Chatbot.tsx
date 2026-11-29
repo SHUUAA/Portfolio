@@ -29,7 +29,7 @@ function formatTime(s: number): string {
 const greeting: ChatMessage = {
   id: 'greeting',
   role: 'assistant',
-  content: "Hi — I'm SHUA, Joshua's assistant. Ask me about his work, stack, or how to get in touch.",
+  content: "Hi, I'm SHUA, Joshua's assistant. Ask me about his work, stack, or how to get in touch.",
 };
 
 const SUGGESTIONS = [

@@ -5,10 +5,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { TechIcon } from './TechIcon';
 
 const CAPABILITIES = [
-  { title: 'Agentics & AI Integration', desc: 'Building agentic automation pipelines with n8n, OpenClaw, and Claude AI — from prompt engineering and LLM integration to fully autonomous task workflows. Leverages RAG, vector embeddings, and pgvector for intelligent retrieval.', tags: ['n8n', 'OpenClaw', 'Claude AI', 'LLM', 'RAG', 'Vector Embeddings', 'pgvector'] },
-  { title: 'Chatbot & RAG Systems', desc: 'Designing conversational AI chatbots powered by retrieval-augmented generation — connecting LLMs to custom knowledge bases for context-aware, accurate responses.', tags: ['RAG', 'LLM', 'Chatbot'] },
-  { title: 'Marketing & Tracking', desc: 'End-to-end campaign management and analytics — running Meta Ads, implementing UTM parameters, integrating GA4 tagging, and tracking campaign performance through HubSpot and GoHighLevel dashboards.', tags: ['Meta Ads', 'GA4', 'UTM Parameters', 'HubSpot', 'GoHighLevel'] },
-  { title: 'Full Stack Development', desc: 'End-to-end architecture with React, Next.js, TypeScript, Supabase, and Spring Boot — designing scalable systems from database to deployment.', tags: ['React', 'Next.js', 'Supabase'] },
+  { title: 'Agentics & AI Integration', desc: 'Building agentic automation pipelines with n8n, OpenClaw, and Claude AI, from prompt engineering and LLM integration to fully autonomous task workflows. Leverages RAG, vector embeddings, and pgvector for intelligent retrieval.', tags: ['n8n', 'OpenClaw', 'Claude AI', 'LLM', 'RAG', 'Vector Embeddings', 'pgvector'] },
+  { title: 'Chatbot & RAG Systems', desc: 'Designing conversational AI chatbots powered by retrieval-augmented generation, connecting LLMs to custom knowledge bases for context-aware, accurate responses.', tags: ['RAG', 'LLM', 'Chatbot'] },
+  { title: 'Marketing & Tracking', desc: 'End-to-end campaign management and analytics, running Meta Ads, implementing UTM parameters, integrating GA4 tagging, and tracking campaign performance through HubSpot and GoHighLevel dashboards.', tags: ['Meta Ads', 'GA4', 'UTM Parameters', 'HubSpot', 'GoHighLevel'] },
+  { title: 'Full Stack Development', desc: 'End-to-end architecture with React, Next.js, TypeScript, Supabase, and Spring Boot, designing scalable systems from database to deployment.', tags: ['React', 'Next.js', 'Supabase'] },
   { title: 'Web & Mobile Development', desc: 'Crafting performant web experiences with Vite and Tailwind, and cross-platform mobile apps with React Native (Expo) and push notifications.', tags: ['Vite', 'React Native', 'Expo'] },
   { title: 'Hardware–Software Integration', desc: 'Bridging physical and digital with ESP32/MFRC522 RFID systems, IoT sensor networks, and real-time data sync to cloud dashboards.', tags: ['ESP32', 'RFID', 'IoT'] },
 ];
@@ -62,14 +62,14 @@ export const CoreCapabilities: React.FC = () => {
             <span className="text-[11px] uppercase tracking-[0.3em] font-bold text-accent">
               Section 02 — System
             </span>
-            <h2 className="font-heavy text-4xl sm:text-5xl md:text-7xl uppercase mt-4 leading-[0.85] tracking-tighter break-words">
+            <h2 className="font-heavy text-4xl sm:text-5xl md:text-[clamp(1.5rem,calc((33.33vw_-_80px)/7.6),4.5rem)] uppercase mt-4 leading-[0.85] tracking-tighter">
               Core<br />Capabilities
             </h2>
           </div>
         </div>
         <div className="col-span-12 md:col-span-8 px-6 md:px-10 py-8 md:py-12 flex items-end">
           <p className="text-base md:text-lg font-medium text-fg-muted max-w-2xl leading-snug">
-            Six overlapping disciplines. Each row defines a domain of practice — selected
+            Six overlapping disciplines. Each row defines a domain of practice, with selected
             tools and methods used in production engagements.
           </p>
         </div>

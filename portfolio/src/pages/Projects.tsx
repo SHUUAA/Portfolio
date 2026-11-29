@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -19,7 +19,7 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     title: "LYGO",
-    description: "CRM & marketing platform for Daan Bantayan Scuba Diving — designed and developed a comprehensive web and mobile CRM application featuring automated workflows for lead generation, customer retention, social media publishing, and email marketing.",
+    description: "CRM & marketing platform for Daan Bantayan Scuba Diving. Designed and developed a comprehensive web and mobile CRM application featuring automated workflows for lead generation, customer retention, social media publishing, and email marketing.",
     tech: ["React", "React Native", "TypeScript", "Node.js", "PostgreSQL", "TailwindCSS"],
     date: "2026-10-15",
     repo: "SHUUAA",
@@ -27,7 +27,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "ATUA MIDTOWN",
-    description: "Tourist one-stop shop & local artist marketplace — designed and developed a digital one-stop-shop platform for tourists visiting Atua Midtown, featuring an interactive directory, shop listings, and floor plans, plus a dedicated space for local artists to promote and sell their artwork.",
+    description: "Tourist one-stop shop & local artist marketplace. Designed and developed a digital one-stop-shop platform for tourists visiting Atua Midtown, featuring an interactive directory, shop listings, and floor plans, plus a dedicated space for local artists to promote and sell their artwork.",
     tech: ["React", "TypeScript", "TailwindCSS", "Node.js", "PostgreSQL", "Figma"],
     date: "2026-09-15",
     repo: "SHUUAA",
@@ -43,7 +43,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "HRIS-201",
-    description: "Human Resource Information System for managing employee records, 201 files, and HR workflows — built with a modern React + TypeScript stack on Supabase.",
+    description: "Human Resource Information System for managing employee records, 201 files, and HR workflows, built with a modern React + TypeScript stack on Supabase.",
     tech: ["React", "TypeScript", "Supabase", "Vite"],
     date: "2026-05-26",
     repo: "SHUUAA/HRIS-201",
@@ -75,7 +75,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "OJT Monitoring System",
-    description: "Internship monitoring and evaluation platform for Lifewood — real-time tracking, performance evaluation, and ranking of interns with a premium lab-inspired aesthetic.",
+    description: "Internship monitoring and evaluation platform for Lifewood with real-time tracking, performance evaluation, and ranking of interns with a premium lab-inspired aesthetic.",
     tech: ["React", "JavaScript", "Supabase", "PLpgSQL"],
     date: "2026-02-19",
     repo: "ChristianCants/OJT_LW_App",
@@ -179,7 +179,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "Portfolio",
-    description: "This portfolio — built with React, TypeScript, GSAP animations, Three.js, Lenis smooth scroll, and TailwindCSS.",
+    description: "This portfolio, built with React, TypeScript, GSAP animations, Three.js, Lenis smooth scroll, and TailwindCSS.",
     tech: ["React", "TypeScript", "GSAP", "Three.js", "TailwindCSS"],
     date: "2024-12-15",
     repo: "SHUUAA/Portfolio",
@@ -230,6 +230,23 @@ const PROJECTS: Project[] = [
 type YearFilter = 'ALL' | string;
 
 export const Projects: React.FC = () => {
+  // Per-route SEO: own title, description and canonical for /projects
+  useEffect(() => {
+    const prevTitle = document.title;
+    const desc = document.querySelector('meta[name="description"]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const prevDesc = desc?.getAttribute('content') ?? null;
+    const prevCanonical = canonical?.getAttribute('href') ?? null;
+    document.title = 'Projects | Joshua Rebadomia, AI Engineer & Full-Stack Developer';
+    desc?.setAttribute('content', 'Selected work by Joshua Rebadomia: agentic automation, RAG chatbots, CRM platforms, IoT systems and full-stack web and mobile apps.');
+    if (canonical && prevCanonical) canonical.setAttribute('href', prevCanonical.replace(/\/?$/, '') + '/projects');
+    return () => {
+      document.title = prevTitle;
+      if (desc && prevDesc !== null) desc.setAttribute('content', prevDesc);
+      if (canonical && prevCanonical) canonical.setAttribute('href', prevCanonical);
+    };
+  }, []);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [filter, setFilter] = useState<YearFilter>('ALL');

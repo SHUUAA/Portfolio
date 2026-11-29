@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unknown-property */
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer, Decal } from '@react-three/drei';
 import {
@@ -48,14 +49,21 @@ export default function Lanyard({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const placeholder = useRef<HTMLDivElement>(null);
+
   return (
-    <div className={className}>
+    <div ref={placeholder} className={className}>
+      {createPortal(
+      <div data-lanyard-overlay className="fixed inset-0 z-30 pointer-events-none">
       <Canvas
         camera={{ position: isMobile ? [0, position[1], position[2]] : position, fov }}
         dpr={[1, isMobile ? 1.5 : 2]}
         gl={{ alpha: transparent }}
+        eventSource={document.body}
+        eventPrefix="client"
         onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
       >
+        <ViewSync target={placeholder} />
         <ambientLight intensity={Math.PI} />
         <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
           <Band isMobile={isMobile} onDragStart={onDragStart} onDragEnd={onDragEnd} />
@@ -91,8 +99,37 @@ export default function Lanyard({
           />
         </Environment>
       </Canvas>
+      </div>,
+      document.body
+      )}
     </div>
   );
+}
+
+// Renders the full-window canvas with the camera framed exactly as if the
+// canvas were only the size/position of the placeholder container.
+function ViewSync({ target }: { target: React.RefObject<HTMLDivElement | null> }) {
+  useFrame((state) => {
+    const el = target.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    // Keep the original top edge: nothing draws above the container's top,
+    // so the strap doesn't cover the header row above it.
+    const overlay = state.gl.domElement.closest('[data-lanyard-overlay]') as HTMLElement | null;
+    if (overlay) overlay.style.clipPath = `inset(${Math.max(0, rect.top)}px 0 0 0)`;
+    const cam = state.camera as THREE.PerspectiveCamera;
+    cam.aspect = rect.width / rect.height;
+    cam.setViewOffset(
+      rect.width,
+      rect.height,
+      -rect.left,
+      -rect.top,
+      window.innerWidth,
+      window.innerHeight
+    );
+  });
+  return null;
 }
 
 interface BandProps {
@@ -146,6 +183,15 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false, onDragStart, onDr
   ]);
 
   useEffect(() => {
+    if (!dragged) return;
+    const prev = document.body.style.userSelect;
+    document.body.style.userSelect = 'none';
+    return () => {
+      document.body.style.userSelect = prev;
+    };
+  }, [dragged]);
+
+  useEffect(() => {
     if (hovered) {
       document.body.style.cursor = dragged ? 'grabbing' : 'grab';
       return () => {
@@ -179,6 +225,10 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false, onDragStart, onDr
       curve.points[1].copy(j2.current.lerped);
       curve.points[2].copy(j1.current.lerped);
       curve.points[3].copy(fixed.current.translation());
+      // Line width is in NDC units; the canvas is now full-window, so scale it
+      // back to what it was when the canvas was only the container's width.
+      const view = (state.camera as THREE.PerspectiveCamera).view;
+      if (view?.enabled) band.current.material.lineWidth = (isMobile ? 0.9 : 1.5) * (view.fullWidth / state.size.width);
       band.current.geometry.setPoints(curve.getPoints(isMobile ? 16 : 32));
       ang.copy(card.current.angvel());
       rot.copy(card.current.rotation());
