@@ -410,6 +410,50 @@ export const Chatbot: React.FC = () => {
   );
 };
 
+// Minimal markdown for bot replies: **bold**, *italic*, "- " / "* " bullets, paragraphs.
+function renderInline(text: string): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i} className="font-bold">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i} className="text-fg-muted">{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
+
+const RichText: React.FC<{ text: string }> = ({ text }) => {
+  const blocks: React.ReactNode[] = [];
+  let bullets: string[] = [];
+  const flush = () => {
+    if (!bullets.length) return;
+    const items = bullets;
+    blocks.push(
+      <ul key={`ul-${blocks.length}`} className="flex flex-col gap-2 my-1">
+        {items.map((b, i) => (
+          <li key={i} className="flex gap-2">
+            <span className="text-accent font-bold shrink-0">&mdash;</span>
+            <span>{renderInline(b)}</span>
+          </li>
+        ))}
+      </ul>
+    );
+    bullets = [];
+  };
+  text.split('\n').forEach((line) => {
+    const m = line.match(/^\s*[-•]\s+(.*)$/) || line.match(/^\s*\*\s+(.*)$/);
+    if (m) {
+      bullets.push(m[1]);
+    } else {
+      flush();
+      if (line.trim()) blocks.push(<p key={`p-${blocks.length}`}>{renderInline(line)}</p>);
+    }
+  });
+  flush();
+  return <div className="flex flex-col gap-2">{blocks}</div>;
+};
+
 const Bubble: React.FC<{
   message: ChatMessage;
   index: number;
@@ -422,13 +466,13 @@ const Bubble: React.FC<{
         {String(index + 1).padStart(2, '0')} / {isUser ? 'You' : 'SHUA'}
       </span>
       <div
-        className={`max-w-[85%] px-3 py-2 text-sm leading-snug whitespace-pre-wrap break-words border-2 ${
+        className={`max-w-[85%] px-3 py-2 text-sm leading-snug break-words border-2 ${
           isUser
-            ? 'bg-fg text-bg border-fg'
+            ? 'bg-fg text-bg border-fg whitespace-pre-wrap'
             : 'bg-bg text-fg border-border'
         }`}
       >
-        {message.content}
+        {isUser ? message.content : <RichText text={message.content} />}
       </div>
       {!isUser && message.nav && (
         <button
