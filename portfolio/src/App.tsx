@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { Analytics } from '@vercel/analytics/react';
@@ -12,10 +12,11 @@ import { Hero } from './components/Hero';
 import { Sections } from './components/Sections';
 import { CustomCursor } from './components/CustomCursor';
 import { Preloader } from './components/Preloader';
-import { Projects } from './pages/Projects';
 import { ScrollProgress } from './components/ScrollProgress';
-import { Chatbot } from './components/Chatbot';
 import { useTheme } from './hooks/useTheme';
+
+const Projects = lazy(() => import('./pages/Projects').then((m) => ({ default: m.Projects })));
+const Chatbot = lazy(() => import('./components/Chatbot'));
 
 // Smoothly scroll to the URL hash via Lenis after route changes.
 // When there's no hash (e.g. clicking "Index" from /projects), scroll to top.
@@ -97,10 +98,10 @@ export default function App() {
               <Sections />
             </main>
           } />
-          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects" element={<Suspense fallback={null}><Projects /></Suspense>} />
         </Routes>
 
-        <Chatbot />
+        <Suspense fallback={null}><Chatbot /></Suspense>
         <Analytics />
       </div>
     </div>

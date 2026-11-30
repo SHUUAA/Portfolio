@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:joshuarobertrebadomia.vercel.app:portfolio",
+      "displayName": "Joshua Rebadomia - Portfolio Summary",
+      "type": "text/markdown",
+      "url": "https://joshuarobertrebadomia.vercel.app/llms.txt",
+      "description": "Plain-text overview of Joshua Rebadomia, an AI Engineer and Full-Stack Developer in Cebu, Philippines, with links to projects, CV, GitHub and LinkedIn.",
+      "capabilities": ["portfolio", "profile"],
+      "representativeQueries": [
+        "Who is Joshua Rebadomia?",
+        "Find an AI engineer in Cebu, Philippines",
+        "What projects has Joshua Rebadomia built?"
+      ]
+    }
+  ]
+}

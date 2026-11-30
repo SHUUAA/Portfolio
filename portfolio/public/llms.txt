@@ -1,0 +1,14 @@
+# Joshua Robert Rebadomia
+
+> AI Engineer and Full-Stack Developer based in Cebu City, Philippines. Currently an AI Engineer at Polaris. Builds agentic automation workflows, RAG chatbots, IoT systems and production web and mobile apps.
+
+## Site
+
+- [Home](https://joshuarobertrebadomia.vercel.app/): Overview, background, focus areas, certifications and selected work
+- [Projects](https://joshuarobertrebadomia.vercel.app/projects): Full project index
+- [CV (PDF)](https://joshuarobertrebadomia.vercel.app/Joshua_Rebadomia_CV_2026.pdf): Résumé
+
+## Elsewhere
+
+- [GitHub](https://github.com/SHUUAA): Source code for projects
+- [LinkedIn](https://www.linkedin.com/in/joshua-robert-rebadomia-980923312/): Professional profile

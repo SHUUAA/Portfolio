@@ -80,5 +80,19 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss(), chatDevApi(env)],
     assetsInclude: ['**/*.glb'],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('vite/preload-helper') || id.includes('vite/modulepreload-polyfill')) return 'react'
+            if (!id.includes('node_modules')) return
+            if (/node_modules[\/](react|react-dom|react-router|react-router-dom|scheduler)[\/]/.test(id)) return 'react'
+            if (id.includes('@react-three/rapier') || id.includes('@dimforge')) return 'rapier'
+            if (id.includes('three') || id.includes('meshline')) return 'three'
+            if (id.includes('gsap')) return 'gsap'
+          },
+        },
+      },
+    },
   }
 })

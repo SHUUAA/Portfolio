@@ -606,21 +606,8 @@ export const Sections: React.FC = () => {
               <div className="fade-up">
                 <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-2 block">A. Background</span>
                 <p className="text-sm md:text-base font-medium text-fg-muted leading-snug">
-                  AI Engineer &amp; Full-Stack Developer. I bridge the gap
-                  between cutting-edge AI technology and real-world business needs, from agentic
-                  automation pipelines with n8n, OpenClaw, and Claude AI, to production-grade
-                  web &amp; mobile applications.
-                </p>
-              </div>
-
-              <div className="w-full h-px bg-border" />
-
-              <div className="fade-up">
-                <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-2 block">B. Expertise</span>
-                <p className="text-sm md:text-base font-medium text-fg-muted leading-snug">
-                  LLM integration, prompt engineering, chatbot &amp; RAG systems,
-                  hardware-software systems (RFID/IoT), and modern React ecosystems.
-                  Thriving at the intersection of technology and human impact.
+                  AI Engineer &amp; Full-Stack Developer. I build agentic automation with n8n,
+                  OpenClaw and Claude, and production-grade web &amp; mobile apps.
                 </p>
               </div>
 
@@ -628,9 +615,9 @@ export const Sections: React.FC = () => {
 
               {/* Focus areas */}
               <div className="fade-up">
-                <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-3 block">C. Focus Areas</span>
+                <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-3 block">B. Focus Areas</span>
                 <div className="flex flex-wrap gap-2">
-                  {['Agentic AI', 'Chatbot / RAG', 'Full-Stack Apps', 'IoT / Hardware', 'Workflow Automation', 'LLM Pipelines', 'Mobile Dev'].map((area) => (
+                  {['Agentic AI', 'Chatbot / RAG', 'Full-Stack Apps', 'IoT / Hardware', 'Workflow Automation', 'Mobile Dev'].map((area) => (
                     <span
                       key={area}
                       className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] px-3 py-1.5 border-2 border-border text-fg hover:bg-accent hover:text-white hover:border-accent transition-colors duration-200 cursor-default"
@@ -762,15 +749,15 @@ export const Sections: React.FC = () => {
             {/* Issuer legend — click to choose which certificates show */}
             <div className="grid grid-cols-2 gap-x-3 gap-y-1 mt-3">
               {([
-                ['AI Cebu', '#22c55e', <Award key="i" className="w-3 h-3 shrink-0" style={{ color: '#22c55e' }} />],
+                ['AI Cebu', '#22c55e', <Award key="i" aria-hidden="true" className="w-3 h-3 shrink-0" style={{ color: '#22c55e' }} />],
                 ['Anthropic', '#D4A27F', (
                   <svg key="i" viewBox="0 0 24 24" fill="none" className="w-3 h-3 shrink-0" aria-hidden="true" style={{ color: '#D4A27F' }}>
                     <path d="M13.827 3.52h3.603L24 20.48h-3.603l-6.57-16.96zm-7.258 0H10.172L16.742 20.48H13.14L11.06 15.14H5.532l-2.078 5.34H0L6.57 3.52zm4.132 8.69L8.283 6.27l-2.418 5.94h4.84z" fill="currentColor" />
                   </svg>
                 )],
-                ['Kaggle', '#20BEFF', <SiKaggle key="i" className="w-3 h-3 shrink-0" style={{ color: '#20BEFF' }} />],
-                ['SoloLearn', '#149EF2', <SiSololearn key="i" className="w-3 h-3 shrink-0" style={{ color: '#149EF2' }} />],
-                ['Huawei', '#CF0A2C', <SiHuawei key="i" className="w-3 h-3 shrink-0" style={{ color: '#CF0A2C' }} />],
+                ['Kaggle', '#20BEFF', <SiKaggle key="i" aria-hidden="true" className="w-3 h-3 shrink-0" style={{ color: '#20BEFF' }} />],
+                ['SoloLearn', '#149EF2', <SiSololearn key="i" aria-hidden="true" className="w-3 h-3 shrink-0" style={{ color: '#149EF2' }} />],
+                ['Huawei', '#CF0A2C', <SiHuawei key="i" aria-hidden="true" className="w-3 h-3 shrink-0" style={{ color: '#CF0A2C' }} />],
               ] as [CertIssuer, string, React.ReactNode][]).map(([name, color, icon]) => {
                 const active = activeIssuers.has(name);
                 const dimmed = activeIssuers.size > 0 && !active;
@@ -811,10 +798,10 @@ export const Sections: React.FC = () => {
               };
 
               const CertIcon = ({ cert, color }: { cert: (typeof CERTIFICATES)[0]; color: string }) => {
-                if (cert.issuer.includes('AI Cebu')) return <Award className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
-                if (cert.issuer === 'Kaggle') return <SiKaggle className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
-                if (cert.issuer === 'SoloLearn') return <SiSololearn className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
-                if (cert.issuer?.startsWith('Huawei')) return <SiHuawei className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
+                if (cert.issuer.includes('AI Cebu')) return <Award aria-hidden="true" className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
+                if (cert.issuer === 'Kaggle') return <SiKaggle aria-hidden="true" className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
+                if (cert.issuer === 'SoloLearn') return <SiSololearn aria-hidden="true" className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
+                if (cert.issuer?.startsWith('Huawei')) return <SiHuawei aria-hidden="true" className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" style={{ color }} />;
                 // Anthropic A logo
                 return (
                   <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5 shrink-0 transition-colors duration-200" aria-hidden="true" style={{ color }}>
@@ -993,7 +980,7 @@ export const Sections: React.FC = () => {
       {/* 04 — System (Skills marquee) — inverted contrast strip */}
       <section className="relative bg-fg text-bg border-y-2 border-border overflow-hidden py-10 space-y-6">
         <div className="absolute inset-0 swiss-pattern-grid text-bg opacity-[0.05] pointer-events-none" />
-        <div className="relative px-6 md:px-10 flex items-center justify-between text-[10px] uppercase tracking-[0.3em] font-bold opacity-70">
+        <div className="relative px-6 md:px-10 flex items-center justify-between text-[10px] uppercase tracking-[0.3em] font-bold opacity-100">
           <span className="text-accent">Section 04 — System</span>
           <span className="hidden sm:inline">Stack & Tooling · 25+</span>
         </div>
@@ -1114,7 +1101,7 @@ export const Sections: React.FC = () => {
             href="mailto:rebadomiarobert@gmail.com"
             className="hover-trigger relative col-span-12 md:col-span-4 flex flex-col justify-between gap-12 p-6 md:p-10 bg-accent text-white group min-h-[320px]"
           >
-            <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-70">
+            <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-100">
               Inquiry
             </span>
             <div>
@@ -1122,7 +1109,7 @@ export const Sections: React.FC = () => {
               <div className="mt-6 font-heavy text-3xl md:text-5xl uppercase leading-[0.9] tracking-tighter">
                 Start<br />Project
               </div>
-              <div className="mt-3 text-[10px] uppercase tracking-[0.25em] font-bold opacity-90 break-all">
+              <div className="mt-3 text-[10px] uppercase tracking-[0.25em] font-bold break-all">
                 rebadomiarobert@gmail.com
               </div>
             </div>

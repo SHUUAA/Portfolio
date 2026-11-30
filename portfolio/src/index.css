@@ -26,8 +26,8 @@
     --fg-subtle: #6B6B6B;
     --border: #000000;
     --border-strong: #000000;
-    --accent: #FF3000;
-    --accent-soft: rgba(255, 48, 0, 0.10);
+    --accent: #DB2A00;
+    --accent-soft: rgba(219, 42, 0, 0.10);
 
     --text-outline-color: rgba(0, 0, 0, 0.30);
   }

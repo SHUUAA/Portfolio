@@ -167,6 +167,7 @@ export const Navbar: React.FC = () => {
           open ? 'translate-y-0' : '-translate-y-full'
         }`}
         aria-hidden={!open}
+        inert={!open}
       >
         {/* Top status row */}
         <div className="flex items-center justify-between gap-3 px-6 py-4 border-b-2 border-border text-[10px] uppercase tracking-[0.25em] font-bold">

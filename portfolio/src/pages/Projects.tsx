@@ -261,12 +261,6 @@ export const Projects: React.FC = () => {
     return PROJECTS.filter(p => new Date(p.date).getFullYear().toString() === filter);
   }, [filter]);
 
-  const techCount = useMemo(() => {
-    const set = new Set<string>();
-    PROJECTS.forEach(p => p.tech.forEach(t => set.add(t)));
-    return set.size;
-  }, []);
-
   useGSAP(() => {
     const items = gsap.utils.toArray('.project-item') as HTMLElement[];
     items.forEach((item, i) => {
@@ -304,22 +298,16 @@ export const Projects: React.FC = () => {
     >
       {/* Header — Swiss section header */}
       <div className="grid grid-cols-12 border-t-2 border-border">
-        <div className="col-span-12 md:col-span-5 px-6 md:px-10 py-10 md:py-16 border-b-2 md:border-b-0 md:border-r-2 border-border relative overflow-hidden">
+        <div className="col-span-12 md:col-span-12 px-6 md:px-10 py-10 md:py-16 border-b-2 md:border-b-0 border-border relative overflow-hidden">
           <div className="absolute inset-0 swiss-pattern-grid text-fg opacity-[0.05]" />
           <div className="relative">
             <span className="text-[11px] uppercase tracking-[0.3em] font-bold text-accent">
               Index — All Works
             </span>
             <h1 ref={headingRef} className="font-heavy text-6xl md:text-[8vw] uppercase text-fg leading-[0.85] tracking-tighter mt-4">
-              Selected<br />Works
+              Selected Works
             </h1>
           </div>
-        </div>
-        <div className="col-span-12 md:col-span-7 grid grid-cols-2 md:grid-cols-4">
-          <Stat index={0} label="Total" value={PROJECTS.length.toString().padStart(2, '0')} />
-          <Stat index={1} label="Years" value={`${years[years.length - 1]}—${years[0].slice(2)}`} />
-          <Stat index={2} label="Stacks" value={techCount.toString()} />
-          <Stat index={3} label="Status" value="Active" accent />
         </div>
       </div>
 
@@ -423,60 +411,6 @@ export const Projects: React.FC = () => {
           <ArrowUpRight className="w-3 h-3" strokeWidth={2.5} />
         </a>
       </div>
-    </div>
-  );
-};
-
-const Stat: React.FC<{ index: number; label: string; value: string; accent?: boolean }> = ({ index, label, value, accent }) => {
-  const valueRef = useRef<HTMLSpanElement>(null);
-
-  useGSAP(() => {
-    const el = valueRef.current;
-    if (!el) return;
-
-    // Only animate purely numeric values; render text values as-is
-    const numeric = parseInt(value, 10);
-    if (Number.isNaN(numeric) || /[^\d]/.test(value)) {
-      el.textContent = value;
-      return;
-    }
-
-    const obj = { v: 0 };
-    const pad = value.length;
-
-    gsap.fromTo(
-      obj,
-      { v: 0 },
-      {
-        v: numeric,
-        duration: 1.6,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        onUpdate: () => {
-          el.textContent = Math.round(obj.v).toString().padStart(pad, '0');
-        },
-      }
-    );
-  }, []);
-
-  const borderClass = [
-    'border-border',
-    index < 2 ? 'border-b-2 md:border-b-0' : '',
-    index % 2 === 0 ? 'border-r-2' : '',
-    index === 3 ? '' : 'md:border-r-2',
-  ].filter(Boolean).join(' ');
-
-  return (
-    <div className={`flex flex-col justify-between gap-3 px-4 sm:px-6 md:px-8 py-6 md:py-10 ${borderClass} min-h-[120px] md:min-h-[180px]`}>
-      <span className="text-[10px] uppercase tracking-[0.3em] text-fg-subtle font-bold">
-        / {label}
-      </span>
-      <span
-        ref={valueRef}
-        className={`font-heavy text-2xl sm:text-3xl md:text-5xl tabular-nums tracking-tighter leading-none break-words ${accent ? 'text-accent' : 'text-fg'}`}
-      >
-        {value}
-      </span>
     </div>
   );
 };

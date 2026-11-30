@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { lazy, Suspense, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowDown, ArrowRight, Download, Grab } from 'lucide-react';
-import Lanyard from './Lanyard';
+// Three.js + Rapier physics are heavy — load them after first paint
+const Lanyard = lazy(() => import('./Lanyard'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -163,30 +164,8 @@ export const Hero: React.FC = () => {
       {/* Subtle paper noise */}
       <div className="absolute inset-0 swiss-pattern-noise opacity-[0.04] pointer-events-none mix-blend-multiply" />
 
-      {/* Top meta strip — flush to grid, aligned by columns */}
-      <div className="relative z-10 grid grid-cols-12 items-center border-b-2 border-border pt-16 md:pt-[72px] pb-2 md:pb-4 px-6 md:px-10">
-        <div className="col-span-6 md:col-span-3 flex flex-col gap-1 text-[10px] uppercase tracking-[0.25em] font-bold">
-          <span className="text-accent">00 / Index</span>
-          <span className="text-fg-subtle truncate"><span className="md:hidden">Cebu, PH</span><span className="hidden md:inline">Cebu · 10.31°N 123.89°E</span></span>
-        </div>
-        <div className="hidden md:flex col-span-3 flex-col gap-1 text-[10px] uppercase tracking-[0.25em] font-bold text-fg-subtle">
-          <span>Edition</span>
-          <span className="text-fg">Portfolio · Vol. 04 / 2026</span>
-        </div>
-        <div className="hidden md:flex col-span-3 flex-col gap-1 text-[10px] uppercase tracking-[0.25em] font-bold text-fg-subtle">
-          <span>Issued</span>
-          <span className="text-fg">May 2026</span>
-        </div>
-        <div className="col-span-6 md:col-span-3 flex md:justify-end items-center gap-2 text-[10px] uppercase tracking-[0.25em] font-bold min-w-0">
-          <span className="relative inline-flex h-2 w-2 bg-accent shrink-0">
-            <span className="absolute inset-0 bg-accent" style={{ animation: 'blink 1.4s infinite' }} />
-          </span>
-          <span className="text-fg truncate"><span className="md:hidden">Available · 2026</span><span className="hidden md:inline">Available for work · 2026</span></span>
-        </div>
-      </div>
-
       {/* Main composition — asymmetric 12-col grid */}
-      <div ref={contentRef} className="relative z-10 grid grid-cols-12 gap-0 px-6 md:px-10 pt-6 md:pt-8">
+      <div ref={contentRef} className="relative z-10 grid grid-cols-12 gap-0 px-6 md:px-10 pt-20 md:pt-[88px] md:min-h-[100svh] md:content-center md:pb-8">
         {/* Left column — headline and tagline */}
         <div className="col-span-12 col-start-1 row-start-1 flex flex-col items-start">
           <h1
@@ -208,7 +187,7 @@ export const Hero: React.FC = () => {
           <div className="hidden md:flex flex-col gap-4 mt-8 md:mt-12 lg:mt-16 max-w-[320px] lg:max-w-[420px] z-10">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent">Who I Am</span>
             <p className="text-lg md:text-xl font-medium leading-snug text-fg-muted">
-              AI Engineer &amp; Full-Stack Developer crafting intelligent systems, from agentic automation pipelines to production-grade web &amp; mobile applications.
+              AI Engineer &amp; Full-Stack Developer building agentic automation and web &amp; mobile apps.
             </p>
             <div className="w-16 h-[3px] bg-accent mt-1" />
           </div>
@@ -216,19 +195,21 @@ export const Hero: React.FC = () => {
 
         {/* Right column — Lanyard */}
         <div className="col-span-12 md:col-span-6 col-start-1 md:col-start-7 row-start-2 md:row-start-1 z-20 flex relative items-start justify-center md:justify-end pointer-events-none mt-8 md:-mt-8 pl-0 md:pl-6 overflow-visible">
-          <div ref={compositionRef} className="relative w-full max-w-[340px] md:max-w-[480px] h-[460px] md:h-[600px] md:-mr-20">
-            <Lanyard
-              position={[0, 0, 11.5]}
-              gravity={[0, -40, 0]}
-              className="w-full h-full relative z-10"
-              onDragStart={() => setIsDragging(true)}
-              onDragEnd={() => setIsDragging(false)}
-            />
+          <div ref={compositionRef} className="relative w-full max-w-[340px] md:max-w-[480px] h-[460px] md:h-[520px] md:-mr-20">
+            <Suspense fallback={null}>
+              <Lanyard
+                position={[0, 0, 11.5]}
+                gravity={[0, -40, 0]}
+                className="w-full h-full relative z-10"
+                onDragStart={() => setIsDragging(true)}
+                onDragEnd={() => setIsDragging(false)}
+              />
+            </Suspense>
 
             {/* Drag me hint */}
             <div
               ref={dragHintRef}
-              className={`absolute -bottom-6 md:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 pointer-events-none select-none transition-opacity duration-300 ${isDragging ? 'opacity-0' : ''}`}
+              className={`absolute -bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 pointer-events-none select-none transition-opacity duration-300 ${isDragging ? 'opacity-0' : ''}`}
               style={isDragging ? { opacity: 0 } : undefined}
             >
               <Grab className="w-3 h-3 text-fg-subtle" strokeWidth={2} />
@@ -250,8 +231,7 @@ export const Hero: React.FC = () => {
         <div className="col-span-12 md:col-span-5 mt-6 md:mt-0 md:pl-8 md:pr-8 md:border-l-2 md:border-border flex flex-col gap-2">
           <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent">B. Statement</span>
           <p className="text-sm md:text-base font-medium leading-snug text-fg-muted max-w-prose">
-            Building intelligent systems that bridge AI and real-world business needs, from agentic
-            automation pipelines to full-stack web &amp; mobile applications.
+            AI systems built for real business needs.
           </p>
         </div>
 

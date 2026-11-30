@@ -283,7 +283,7 @@ export const Chatbot: React.FC = () => {
         role="dialog"
         aria-label="Chat assistant"
         aria-hidden={!open || navMenuOpen}
-        inert={navMenuOpen}
+        inert={!open || navMenuOpen}
         data-lenis-prevent
         className={`fixed z-[110] bottom-20 right-4 sm:bottom-24 sm:right-6 w-[calc(100vw-2rem)] sm:w-[380px] max-w-[420px] h-[70vh] sm:h-[520px] max-h-[calc(100vh-7rem)] bg-bg border-2 border-border flex flex-col origin-bottom-right transition-all duration-300 ease-out ${
           open && !navMenuOpen ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none'

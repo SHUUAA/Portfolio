@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unknown-property */
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer, Decal } from '@react-three/drei';
@@ -21,6 +21,21 @@ import cardGLB from './card.glb';
 import lanyard from './lanyard2.png';
 
 extend({ MeshLineGeometry, MeshLineMaterial });
+
+const JOSHUA_TEXTURE = '/joshua.jpg';
+const POLARIS_TEXTURE = '/Polaris.jpeg';
+
+// Rapier's world is created when <Physics> mounts. If <Band> suspends while its
+// model/textures load *inside* <Physics>, React discards and re-creates the
+// subtree and the freed world is touched again ("null pointer passed to rust"),
+// which silently kills the card. Resolve every asset first, then mount physics.
+function AssetGate({ children }: { children: ReactNode }) {
+  useGLTF(cardGLB);
+  useTexture(lanyard);
+  useTexture(JOSHUA_TEXTURE);
+  useTexture(POLARIS_TEXTURE);
+  return <>{children}</>;
+}
 
 interface LanyardProps {
   position?: [number, number, number];
@@ -65,9 +80,13 @@ export default function Lanyard({
       >
         <ViewSync target={placeholder} />
         <ambientLight intensity={Math.PI} />
-        <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
-          <Band isMobile={isMobile} onDragStart={onDragStart} onDragEnd={onDragEnd} />
-        </Physics>
+        <Suspense fallback={null}>
+          <AssetGate>
+            <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
+              <Band isMobile={isMobile} onDragStart={onDragStart} onDragEnd={onDragEnd} />
+            </Physics>
+          </AssetGate>
+        </Suspense>
         <Environment blur={0.75}>
           <Lightformer
             intensity={2}
@@ -114,10 +133,6 @@ function ViewSync({ target }: { target: React.RefObject<HTMLDivElement | null> }
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    // Keep the original top edge: nothing draws above the container's top,
-    // so the strap doesn't cover the header row above it.
-    const overlay = state.gl.domElement.closest('[data-lanyard-overlay]') as HTMLElement | null;
-    if (overlay) overlay.style.clipPath = `inset(${Math.max(0, rect.top)}px 0 0 0)`;
     const cam = state.camera as THREE.PerspectiveCamera;
     cam.aspect = rect.width / rect.height;
     cam.setViewOffset(
@@ -164,8 +179,8 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false, onDragStart, onDr
 
   const { nodes, materials } = useGLTF(cardGLB) as any;
   const texture = useTexture(lanyard);
-  const joshuaTexture = useTexture('/joshua.jpg');
-  const polarisTexture = useTexture('/Polaris.jpeg');
+  const joshuaTexture = useTexture(JOSHUA_TEXTURE);
+  const polarisTexture = useTexture(POLARIS_TEXTURE);
 
   const [curve] = useState(
     () =>
