@@ -11,18 +11,31 @@ import { CertificateModal, type CertificateData } from './CertificateModal';
 gsap.registerPlugin(ScrollTrigger);
 
 export const PROJECTS = [
+  // Hidden for now; video assets are kept in public/videos/ai-agent-automation.*
+  // {
+  //   title: 'AI Agent Automation',
+  //   category: 'AI AUTOMATION SYSTEM',
+  //   year: '2026',
+  //   description:
+  //     'Built AI agents using OpenClaw to handle assistant-style tasks including social media marketing coordination, documentation, tracking, and reporting/analytics. Reduced manual effort and improved accuracy and consistency across recurring tasks.',
+  //   tech: ['OpenClaw', 'n8n', 'Claude AI', 'RAG', 'Vector Embeddings', 'pgvector'],
+  //   video: '/videos/ai-agent-automation.mp4',
+  //   poster: '/videos/ai-agent-automation.jpg',
+  //   github: 'https://github.com/SHUUAA',
+  //   live: '#',
+  //   role: 'AI Automation Developer',
+  // },
   {
-    title: 'AI Agent Automation',
-    category: 'AI AUTOMATION SYSTEM',
+    title: 'PBIDashboard',
+    category: 'DATA ANALYTICS PORTAL',
     year: '2026',
     description:
-      'Built AI agents using OpenClaw to handle assistant-style tasks including social media marketing coordination, documentation, tracking, and reporting/analytics. Reduced manual effort and improved accuracy and consistency across recurring tasks.',
-    tech: ['OpenClaw', 'n8n', 'Claude AI', 'RAG', 'Vector Embeddings', 'pgvector'],
-    video: '/videos/ai-agent-automation.mp4',
-    poster: '/videos/ai-agent-automation.jpg',
+      'Power BI report portal that lets authenticated users browse, search, and view embedded reports organized into folders. Features a Ctrl+K command palette, pinned reports and history, role-based access, and an admin panel for managing reports, categories, and Excel data sources.',
+    tech: ['Next.js', 'Power BI', 'Supabase', 'TailwindCSS', 'Vercel'],
+    video: '/videos/pbi-dashboard.mp4',
+    poster: '/videos/pbi-dashboard.jpg',
     github: 'https://github.com/SHUUAA',
     live: '#',
-    role: 'AI Automation Developer',
   },
   {
     title: 'LumiNote',

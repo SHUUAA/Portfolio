@@ -32,7 +32,7 @@ import {
   SiHubspot,
   SiMeta,
 } from 'react-icons/si';
-import { Cpu, Database, Brain, MessageSquare, Cog, BarChart2, Target, Link2 } from 'lucide-react';
+import { Cpu, Database, Brain, MessageSquare, Cog, BarChart2, Target, Link2, PieChart, Table } from 'lucide-react';
 
 // Map tech-tag string → react-icons component.
 // Names below match the values used in PROJECTS.tech and CAPABILITIES.tags.
@@ -90,6 +90,11 @@ const ICONS: Record<string, IconType> = {
   GoHighLevel: Target as unknown as IconType,
   'UTM Parameter Implementation': Link2 as unknown as IconType,
   'Google Analytics (GA4) Tagging': SiGoogleanalytics,
+  // Data analytics
+  'Power BI': BarChart2 as unknown as IconType,
+  'Data Visualization': PieChart as unknown as IconType,
+  SQL: Database as unknown as IconType,
+  Excel: Table as unknown as IconType,
 };
 
 export const TechIcon: React.FC<{ name: string; className?: string }> = ({

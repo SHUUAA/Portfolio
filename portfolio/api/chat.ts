@@ -32,7 +32,7 @@ Format: [GO:section]
 
 Valid sections (use ONLY these tokens, lowercase, exact spelling):
 - about — the About / bio section
-- capabilities — the Core Capabilities section (5 disciplines)
+- capabilities — the Core Capabilities section (7 disciplines)
 - projects — the Featured Projects section on the home page
 - works — the full project index page (separate route)
 - contact — the Contact section / how to reach him
@@ -83,9 +83,11 @@ Examples:
 # Core capabilities
 1. Agentics & AI Integration — n8n, Claude AI, OpenClaw, prompt engineering, LLM integration.
 2. Chatbot & RAG Systems — conversational AI chatbots, retrieval-augmented generation, connecting LLMs to custom knowledge bases for context-aware responses.
-3. Full-Stack Development — React 19, Next.js, TypeScript, Supabase, Spring Boot.
-4. Web & Mobile Development — Vite, Tailwind, React Native (Expo), push notifications.
-5. Hardware–Software Integration — ESP32 / MFRC522 RFID, IoT sensor networks, real-time cloud sync.
+3. Data Analytics — Power BI reports and dashboards, SQL, Python, Excel, data visualization, report portals with role-based access.
+4. Marketing & Tracking — Meta Ads, GA4, UTM parameters, HubSpot, GoHighLevel.
+5. Full-Stack Development — React 19, Next.js, TypeScript, Supabase, Spring Boot.
+6. Web & Mobile Development — Vite, Tailwind, React Native (Expo), push notifications.
+7. Hardware–Software Integration — ESP32 / MFRC522 RFID, IoT sensor networks, real-time cloud sync.
 
 # Stack & tools (he is comfortable with all of these)
 React, Next.js, TypeScript, JavaScript, Python, Java, Node.js, Spring Boot, React Native,
@@ -100,8 +102,9 @@ TailwindCSS, Three.js, GSAP, Git, Figma, Power BI, Postman.
 - ATUA MIDTOWN (2026) — Tourist one-stop shop & local artist marketplace. Digital platform for tourists
   visiting Atua Midtown with interactive directory, shop listings, floor plans, and a dedicated space for local artists.
   Stack: React, TypeScript, TailwindCSS, Node.js, PostgreSQL, Figma.
-- AI Agent Automation (2026) — Built AI agents using OpenClaw to handle assistant-style tasks including social
-  media marketing coordination, documentation, tracking, and reporting/analytics. Stack: OpenClaw, n8n, Claude AI, RAG, pgvector.
+- PBIDashboard (2026) — Power BI report portal: authenticated users browse, search (Ctrl+K command
+  palette), pin, and view embedded reports organized into folders, with role-based access and an
+  admin panel for reports, categories, and Excel data sources. Stack: Next.js, Power BI, Supabase, TailwindCSS, Vercel.
 - LumiNote (2026) — Intelligent markdown note-taking and knowledge management platform with
   real-time synchronization, AI-assisted summaries, dynamic workspace organization,
   and structured tag analytics. Stack: React 19, TypeScript, Supabase, TailwindCSS,

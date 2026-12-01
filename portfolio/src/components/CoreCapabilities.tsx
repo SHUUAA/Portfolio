@@ -7,6 +7,7 @@ import { TechIcon } from './TechIcon';
 const CAPABILITIES = [
   { title: 'Agentics & AI Integration', desc: 'Building agentic automation pipelines with n8n, OpenClaw, and Claude AI, from prompt engineering and LLM integration to fully autonomous task workflows. Leverages RAG, vector embeddings, and pgvector for intelligent retrieval.', tags: ['n8n', 'OpenClaw', 'Claude AI', 'LLM', 'RAG', 'Vector Embeddings', 'pgvector'] },
   { title: 'Chatbot & RAG Systems', desc: 'Designing conversational AI chatbots powered by retrieval-augmented generation, connecting LLMs to custom knowledge bases for context-aware, accurate responses.', tags: ['RAG', 'LLM', 'Chatbot'] },
+  { title: 'Data Analytics', desc: 'Turning raw operational, sales, and campaign data into decisions, building Power BI reports and dashboards, modeling and cleaning data with SQL, Python, and Excel, and shipping report portals with role-based access.', tags: ['Power BI', 'SQL', 'Python', 'Excel', 'Data Visualization'] },
   { title: 'Marketing & Tracking', desc: 'End-to-end campaign management and analytics, running Meta Ads, implementing UTM parameters, integrating GA4 tagging, and tracking campaign performance through HubSpot and GoHighLevel dashboards.', tags: ['Meta Ads', 'GA4', 'UTM Parameters', 'HubSpot', 'GoHighLevel'] },
   { title: 'Full Stack Development', desc: 'End-to-end architecture with React, Next.js, TypeScript, Supabase, and Spring Boot, designing scalable systems from database to deployment.', tags: ['React', 'Next.js', 'Supabase'] },
   { title: 'Web & Mobile Development', desc: 'Crafting performant web experiences with Vite and Tailwind, and cross-platform mobile apps with React Native (Expo) and push notifications.', tags: ['Vite', 'React Native', 'Expo'] },
@@ -69,7 +70,7 @@ export const CoreCapabilities: React.FC = () => {
         </div>
         <div className="col-span-12 md:col-span-8 px-6 md:px-10 py-8 md:py-12 flex items-end">
           <p className="text-base md:text-lg font-medium text-fg-muted max-w-2xl leading-snug">
-            Six overlapping disciplines. Each row defines a domain of practice, with selected
+            Seven overlapping disciplines. Each row defines a domain of practice, with selected
             tools and methods used in production engagements.
           </p>
         </div>
