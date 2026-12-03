@@ -57,7 +57,7 @@ function homeBody() {
     (c) => `<li>${esc(c.title)}, ${esc(c.issuer)} (${esc(c.date)})${'verifyUrl' in c && c.verifyUrl ? ` · <a href="${esc(c.verifyUrl)}">Verify</a>` : ''}</li>`,
   ).join('')}</ul></section>
 <section><h2>Skills</h2><ul>${SKILLS.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
-<section><h2>Contact</h2><p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p></section>
+<section><h2>Contact</h2><p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${GITHUB}">GitHub</a> · <a href="${LINKEDIN}">LinkedIn</a></p></section>
 </main>`)
 }
 

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowUpRight, GraduationCap, Calendar, MapPin, Mail, Phone, Award } from 'lucide-react';
 import { SiGithub, SiKaggle, SiSololearn, SiHuawei } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa6';
 import { CoreCapabilities } from './CoreCapabilities';
 import { TechIcon } from './TechIcon';
 import { CertificateModal, type CertificateData } from './CertificateModal';
@@ -844,6 +845,12 @@ export const Sections: React.FC = () => {
                 <a href="https://github.com/SHUUAA" target="_blank" rel="noopener noreferrer" className="hover-trigger inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.2em] hover:text-accent transition-colors duration-200">
                   <SiGithub className="w-4 h-4 shrink-0" aria-hidden="true" />
                   GitHub / SHUUAA
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/joshua-robert-rebadomia-980923312/" target="_blank" rel="noopener noreferrer me" className="hover-trigger inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.2em] hover:text-accent transition-colors duration-200">
+                  <FaLinkedin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  LinkedIn
                 </a>
               </li>
               <li>
