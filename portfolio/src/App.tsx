@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { Analytics } from '@vercel/analytics/react';
@@ -46,8 +46,17 @@ const ScrollToHash: React.FC = () => {
   return null;
 };
 
+const PRELOADER_KEY = 'portfolio-preloaded';
+
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  // The ~5s intro plays once per browser session; reloads skip it.
+  const [loading, setLoading] = useState(() => {
+    try { return sessionStorage.getItem(PRELOADER_KEY) !== '1'; } catch { return true; }
+  });
+  const finishLoading = useCallback(() => {
+    try { sessionStorage.setItem(PRELOADER_KEY, '1'); } catch { /* storage blocked */ }
+    setLoading(false);
+  }, []);
 
   // Initialize theme — applies .dark class to <html> and persists choice
   useTheme();
@@ -82,7 +91,7 @@ export default function App() {
     <div className="relative w-full bg-bg text-fg overflow-hidden font-sans min-h-screen transition-colors duration-300">
       <CustomCursor />
 
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
+      {loading && <Preloader onComplete={finishLoading} />}
 
       <div
         className={loading ? 'h-screen overflow-hidden' : ''}

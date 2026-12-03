@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { seoPrerender } from './seo/prerender'
 
 // Dev-only middleware that mirrors the Vercel `api/*.ts` serverless handlers,
 // so `npm run dev` can talk to /api/chat and /api/transcribe without `vercel dev`.
@@ -78,7 +79,7 @@ function chatDevApi(env: Record<string, string>): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
-    plugins: [react(), tailwindcss(), chatDevApi(env)],
+    plugins: [react(), tailwindcss(), chatDevApi(env), seoPrerender()],
     assetsInclude: ['**/*.glb'],
     build: {
       rollupOptions: {

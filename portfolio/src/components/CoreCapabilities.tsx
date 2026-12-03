@@ -3,16 +3,8 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from 'lucide-react';
 import { TechIcon } from './TechIcon';
+import { CAPABILITIES } from '../data/content';
 
-const CAPABILITIES = [
-  { title: 'Agentics & AI Integration', desc: 'Building agentic automation pipelines with n8n, OpenClaw, and Claude AI, from prompt engineering and LLM integration to fully autonomous task workflows. Leverages RAG, vector embeddings, and pgvector for intelligent retrieval.', tags: ['n8n', 'OpenClaw', 'Claude AI', 'LLM', 'RAG', 'Vector Embeddings', 'pgvector'] },
-  { title: 'Chatbot & RAG Systems', desc: 'Designing conversational AI chatbots powered by retrieval-augmented generation, connecting LLMs to custom knowledge bases for context-aware, accurate responses.', tags: ['RAG', 'LLM', 'Chatbot'] },
-  { title: 'Data Analytics', desc: 'Turning raw operational, sales, and campaign data into decisions, building Power BI reports and dashboards, modeling and cleaning data with SQL, Python, and Excel, and shipping report portals with role-based access.', tags: ['Power BI', 'SQL', 'Python', 'Excel', 'Data Visualization'] },
-  { title: 'Marketing & Tracking', desc: 'End-to-end campaign management and analytics, running Meta Ads, implementing UTM parameters, integrating GA4 tagging, and tracking campaign performance through HubSpot and GoHighLevel dashboards.', tags: ['Meta Ads', 'GA4', 'UTM Parameters', 'HubSpot', 'GoHighLevel'] },
-  { title: 'Full Stack Development', desc: 'End-to-end architecture with React, Next.js, TypeScript, Supabase, and Spring Boot, designing scalable systems from database to deployment.', tags: ['React', 'Next.js', 'Supabase'] },
-  { title: 'Web & Mobile Development', desc: 'Crafting performant web experiences with Vite and Tailwind, and cross-platform mobile apps with React Native (Expo) and push notifications.', tags: ['Vite', 'React Native', 'Expo'] },
-  { title: 'Hardware–Software Integration', desc: 'Bridging physical and digital with ESP32/MFRC522 RFID systems, IoT sensor networks, and real-time data sync to cloud dashboards.', tags: ['ESP32', 'RFID', 'IoT'] },
-];
 
 export const CoreCapabilities: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);

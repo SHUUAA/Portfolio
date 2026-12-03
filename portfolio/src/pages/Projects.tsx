@@ -4,255 +4,27 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from 'lucide-react';
 import { TechIcon } from '../components/TechIcon';
+import { HOME_DESCRIPTION, HOME_TITLE, PROJECT_INDEX, PROJECTS_DESCRIPTION, PROJECTS_TITLE, SITE_URL } from '../data/content';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface Project {
-  title: string;
-  description: string;
-  tech: string[];
-  date: string;
-  repo: string;
-  image: string;
-}
-
-const PROJECTS: Project[] = [
-  {
-    title: "LYGO",
-    description: "CRM & marketing platform for Daan Bantayan Scuba Diving. Designed and developed a comprehensive web and mobile CRM application featuring automated workflows for lead generation, customer retention, social media publishing, and email marketing.",
-    tech: ["React", "React Native", "TypeScript", "Node.js", "PostgreSQL", "TailwindCSS"],
-    date: "2026-10-15",
-    repo: "SHUUAA",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "ATUA MIDTOWN",
-    description: "Tourist one-stop shop & local artist marketplace. Designed and developed a digital one-stop-shop platform for tourists visiting Atua Midtown, featuring an interactive directory, shop listings, and floor plans, plus a dedicated space for local artists to promote and sell their artwork.",
-    tech: ["React", "TypeScript", "TailwindCSS", "Node.js", "PostgreSQL", "Figma"],
-    date: "2026-09-15",
-    repo: "SHUUAA",
-    image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=800"
-  },
-  // Hidden for now
-  // {
-  //   title: "AI Agent Automation",
-  //   description: "Built AI agents using OpenClaw to handle assistant-style tasks including social media marketing coordination, documentation, tracking, and reporting/analytics. Reduced manual effort and improved accuracy and consistency across recurring tasks.",
-  //   tech: ["OpenClaw", "n8n", "Claude AI", "RAG", "Vector Embeddings", "pgvector"],
-  //   date: "2026-08-01",
-  //   repo: "SHUUAA",
-  //   image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&q=80&w=800"
-  // },
-  {
-    title: "PBIDashboard",
-    description: "Power BI report portal for browsing, searching, and viewing embedded reports organized into folders, with a command palette, pinned reports, role-based access, and an admin panel for reports and Excel data sources.",
-    tech: ["Next.js", "Power BI", "Supabase", "TailwindCSS", "Vercel"],
-    date: "2026-08-01",
-    repo: "SHUUAA",
-    image: "/videos/pbi-dashboard.jpg"
-  },
-  {
-    title: "HRIS-201",
-    description: "Human Resource Information System for managing employee records, 201 files, and HR workflows, built with a modern React + TypeScript stack on Supabase.",
-    tech: ["React", "TypeScript", "Supabase", "Vite"],
-    date: "2026-05-26",
-    repo: "SHUUAA/HRIS-201",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "LumiNote",
-    description: "Intelligent markdown note-taking and knowledge management platform featuring real-time synchronization, AI-assisted summaries, dynamic workspace organization, and structured tag analytics.",
-    tech: ["React", "TypeScript", "Supabase", "TailwindCSS", "Vite", "OpenAI API"],
-    date: "2026-04-15",
-    repo: "SHUUAA/LumiNote",
-    image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "LiftApp",
-    description: "Timed exam and annotation platform for historical record transcription across five exam types with automatic scoring, retake support, and an admin panel for managing content.",
-    tech: ["React", "TypeScript", "Supabase", "Chart.js", "TailwindCSS", "Vercel"],
-    date: "2026-04-12",
-    repo: "SHUUAA/LiftApp",
-    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "AI Interviewer",
-    description: "AI pre-screening platform with CV upload and real-time 10-minute voice interview using ElevenLabs AI agent 'Cebee.' Transcripts auto-processed via Google Sheets.",
-    tech: ["Next.js 16", "TypeScript", "React", "ElevenLabs AI", "Google Sheets API"],
-    date: "2026-02-20",
-    repo: "PierceBorinaga/AI_Interviewer_V2_PH",
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "OJT Monitoring System",
-    description: "Internship monitoring and evaluation platform for Lifewood with real-time tracking, performance evaluation, and ranking of interns with a premium lab-inspired aesthetic.",
-    tech: ["React", "JavaScript", "Supabase", "PLpgSQL"],
-    date: "2026-02-19",
-    repo: "ChristianCants/OJT_LW_App",
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "CampusEats",
-    description: "Full-stack food delivery system with user registration, food ordering, order management, dasher applications, and secure payments via PayMongo API integration.",
-    tech: ["React", "Java", "JavaScript", "MongoDB", "Spring Boot"],
-    date: "2026-04-10",
-    repo: "SHUUAA/campus_eats",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "TaskFlowLW",
-    description: "Internal task flow management application for Lifewood with Kanban boards, assignment tracking, and PostgreSQL-backed persistence.",
-    tech: ["TypeScript", "JavaScript", "PLpgSQL", "React"],
-    date: "2026-02-27",
-    repo: "Adrian6204/TaskFlowLW",
-    image: "https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Digital Flipbook",
-    description: "Interactive digital flipbook application with page-turn animations, PDF rendering, and a content management backend.",
-    tech: ["TypeScript", "JavaScript", "PLpgSQL", "CSS"],
-    date: "2026-02-04",
-    repo: "Jaimes-Onix/digital-flipbook",
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Data Cleaner",
-    description: "Automated data cleaning utility for processing and normalizing datasets, ensuring accuracy for downstream AI workflows.",
-    tech: ["TypeScript", "React", "Supabase"],
-    date: "2025-11-07",
-    repo: "SHUUAA/data-cleaner",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "TimeAdmin",
-    description: "Time administration tool for managing work schedules, shift tracking, and attendance analytics.",
-    tech: ["TypeScript", "React"],
-    date: "2025-10-13",
-    repo: "jvb2820/TimeAdmin",
-    image: "https://images.unsplash.com/photo-1508921234172-b68ed335b3e6?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Lifewood Time Manager",
-    description: "Workforce time management system with clock-in/out, overtime calculation, and reporting dashboards.",
-    tech: ["TypeScript", "React"],
-    date: "2025-10-10",
-    repo: "jvb2820/Lifewood-Time-Manager",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "BYU Training Program",
-    description: "Interactive web-based training program with module progression, quizzes, and completion tracking.",
-    tech: ["JavaScript", "HTML", "CSS"],
-    date: "2025-05-19",
-    repo: "SHUUAA/BYU-Training-Program",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb28f74b0cd?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "DingTalk Manual",
-    description: "Modern, responsive instruction manual for DingTalk with searchable content and step-by-step guides.",
-    tech: ["JavaScript", "HTML", "CSS"],
-    date: "2025-05-08",
-    repo: "jvb2820/LW_DingTalk_Manual",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Synapse",
-    description: "Cross-platform neural network utility built with C++ and Python for computational modeling and data processing.",
-    tech: ["C++", "Python", "Shell"],
-    date: "2025-05-05",
-    repo: "SHUUAA/Synapse",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Converter",
-    description: "Multi-language file and data format converter supporting batch transformations across Python, JavaScript, and C++.",
-    tech: ["Python", "JavaScript", "C++"],
-    date: "2025-03-05",
-    repo: "SHUUAA/converter",
-    image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Lifewood Website",
-    description: "Company website with application forms, admin panel, automated email notifications via EmailJS, and Firebase backend.",
-    tech: ["React", "Firebase", "Ant Design", "EmailJS"],
-    date: "2025-02-13",
-    repo: "SHUUAA/Baba",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Vet Management System",
-    description: "Backend API for a veterinary clinic management system handling appointments, patient records, and billing.",
-    tech: ["C#", ".NET"],
-    date: "2024-12-16",
-    repo: "Dumosse/vet-management-system-backend",
-    image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Portfolio",
-    description: "This portfolio, built with React, TypeScript, GSAP animations, Three.js, Lenis smooth scroll, and TailwindCSS.",
-    tech: ["React", "TypeScript", "GSAP", "Three.js", "TailwindCSS"],
-    date: "2024-12-15",
-    repo: "SHUUAA/Portfolio",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Streamlit App",
-    description: "Python/Streamlit file converter application for transforming between data formats with a drag-and-drop interface.",
-    tech: ["Python", "Streamlit"],
-    date: "2024-09-01",
-    repo: "SHUUAA/basic-steamlit-app",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "CampusEats Inventory",
-    description: "Inventory management integration module for the CampusEats food delivery platform with stock tracking and alerts.",
-    tech: ["TypeScript", "CSS", "HTML"],
-    date: "2024-04-12",
-    repo: "SHUUAA/Inventory-Integration-Campus-Eats",
-    image: "https://images.unsplash.com/photo-1586528116311-ad86d5c5897?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "CampusEats V1",
-    description: "Initial version of the CampusEats food delivery system with core ordering and user management features.",
-    tech: ["Java", "JavaScript", "Spring Boot"],
-    date: "2024-04-02",
-    repo: "shannandrei/campus_eats",
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "CampusEats Platform",
-    description: "Frontend platform layer for the CampusEats ecosystem with restaurant browsing, cart, and order status.",
-    tech: ["JavaScript", "HTML", "React"],
-    date: "2024-04-01",
-    repo: "shexiee/campus-eats",
-    image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Car Rental System",
-    description: "Full-stack car rental booking system with vehicle catalog, availability calendar, and user management.",
-    tech: ["Python", "HTML", "Flask"],
-    date: "2023-12-24",
-    repo: "SHUUAA/Car_Rental",
-    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800"
-  },
-].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 type YearFilter = 'ALL' | string;
 
 export const Projects: React.FC = () => {
-  // Per-route SEO: own title, description and canonical for /projects
+  // Per-route SEO: own title, description and canonical for /projects.
+  // Restores the home values on unmount (the page may have loaded on /projects,
+  // whose prerendered HTML already carries the projects values).
   useEffect(() => {
-    const prevTitle = document.title;
     const desc = document.querySelector('meta[name="description"]');
     const canonical = document.querySelector('link[rel="canonical"]');
-    const prevDesc = desc?.getAttribute('content') ?? null;
-    const prevCanonical = canonical?.getAttribute('href') ?? null;
-    document.title = 'Projects | Joshua Rebadomia, AI Engineer & Full-Stack Developer';
-    desc?.setAttribute('content', 'Selected work by Joshua Rebadomia: agentic automation, RAG chatbots, CRM platforms, IoT systems and full-stack web and mobile apps.');
-    if (canonical && prevCanonical) canonical.setAttribute('href', prevCanonical.replace(/\/?$/, '') + '/projects');
+    document.title = PROJECTS_TITLE;
+    desc?.setAttribute('content', PROJECTS_DESCRIPTION);
+    canonical?.setAttribute('href', `${SITE_URL}/projects`);
     return () => {
-      document.title = prevTitle;
-      if (desc && prevDesc !== null) desc.setAttribute('content', prevDesc);
-      if (canonical && prevCanonical) canonical.setAttribute('href', prevCanonical);
+      document.title = HOME_TITLE;
+      desc?.setAttribute('content', HOME_DESCRIPTION);
+      canonical?.setAttribute('href', `${SITE_URL}/`);
     };
   }, []);
 
@@ -261,13 +33,13 @@ export const Projects: React.FC = () => {
   const [filter, setFilter] = useState<YearFilter>('ALL');
 
   const years = useMemo(() => {
-    const all = Array.from(new Set(PROJECTS.map(p => new Date(p.date).getFullYear().toString())));
+    const all = Array.from(new Set(PROJECT_INDEX.map(p => new Date(p.date).getFullYear().toString())));
     return all.sort((a, b) => Number(b) - Number(a));
   }, []);
 
   const filtered = useMemo(() => {
-    if (filter === 'ALL') return PROJECTS;
-    return PROJECTS.filter(p => new Date(p.date).getFullYear().toString() === filter);
+    if (filter === 'ALL') return PROJECT_INDEX;
+    return PROJECT_INDEX.filter(p => new Date(p.date).getFullYear().toString() === filter);
   }, [filter]);
 
   useGSAP(() => {
@@ -327,7 +99,7 @@ export const Projects: React.FC = () => {
         </div>
         <div className="col-span-12 md:col-span-9 px-6 md:px-10 py-5 flex flex-wrap items-center gap-2">
           <FilterPill active={filter === 'ALL'} onClick={() => setFilter('ALL')}>
-            All ({PROJECTS.length})
+            All ({PROJECT_INDEX.length})
           </FilterPill>
           {years.map((y) => (
             <FilterPill key={y} active={filter === y} onClick={() => setFilter(y)}>

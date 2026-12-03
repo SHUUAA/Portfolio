@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/projects", "destination": "/projects/index.html" },
     { "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|llms\\.txt|\\.well-known/).*)", "destination": "/index.html" }
   ]
 }

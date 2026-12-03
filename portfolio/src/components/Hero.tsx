@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -8,6 +8,32 @@ const Lanyard = lazy(() => import('./Lanyard'));
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Start downloading the ~5.7 MB 3D bundle (Three.js, Rapier, card model) only
+// once the page has finished loading and the main thread is idle, so it
+// doesn't compete with the first paint (LCP) or block input (TBT/INP).
+function useLoadAfterIdle() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => setReady(true), { timeout: 2500 });
+      } else {
+        timeoutId = window.setTimeout(() => setReady(true), 1200);
+      }
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
+  return ready;
+}
+
 export const Hero: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -16,6 +42,7 @@ export const Hero: React.FC = () => {
   const orangeSquareRef = useRef<HTMLSpanElement>(null);
   const dragHintRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const load3D = useLoadAfterIdle();
 
   useGSAP(() => {
     const tl = gsap.timeline({ delay: 0.4 });
@@ -187,7 +214,7 @@ export const Hero: React.FC = () => {
           <div className="hidden md:flex flex-col gap-4 mt-8 md:mt-12 lg:mt-16 max-w-[320px] lg:max-w-[420px] z-10">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent">Who I Am</span>
             <p className="text-lg md:text-xl font-medium leading-snug text-fg-muted">
-              AI Engineer &amp; Full-Stack Developer building agentic automation and web &amp; mobile apps.
+              AI Engineer, Data Analyst &amp; Full-Stack Developer building agentic automation, dashboards, and web &amp; mobile apps.
             </p>
             <div className="w-16 h-[3px] bg-accent mt-1" />
           </div>
@@ -196,7 +223,7 @@ export const Hero: React.FC = () => {
         {/* Right column — Lanyard */}
         <div className="col-span-12 md:col-span-6 col-start-1 md:col-start-7 row-start-2 md:row-start-1 z-20 flex relative items-start justify-center md:justify-end pointer-events-none mt-8 md:-mt-8 pl-0 md:pl-6 overflow-visible">
           <div ref={compositionRef} className="relative w-full max-w-[340px] md:max-w-[480px] h-[460px] md:h-[520px] md:-mr-20">
-            <Suspense fallback={null}>
+            {load3D && <Suspense fallback={null}>
               <Lanyard
                 position={[0, 0, 11.5]}
                 gravity={[0, -40, 0]}
@@ -204,7 +231,7 @@ export const Hero: React.FC = () => {
                 onDragStart={() => setIsDragging(true)}
                 onDragEnd={() => setIsDragging(false)}
               />
-            </Suspense>
+            </Suspense>}
 
             {/* Drag me hint */}
             <div
