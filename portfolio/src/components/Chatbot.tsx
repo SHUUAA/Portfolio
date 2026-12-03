@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, MessageSquare, Mic, Send, Square, X } from 'lucide-react';
 import { sendChatMessage, type ChatMessage, type NavTarget } from '../lib/chat';
+import { trackEvent } from '../lib/analytics';
 
 const canRecord =
   typeof window !== 'undefined' &&
@@ -202,6 +203,7 @@ export const Chatbot: React.FC = () => {
       return;
     }
     if (target === 'resume') {
+      trackEvent('cv_download', { source: 'chatbot' });
       window.open('/Joshua_Rebadomia_CV_2026.pdf', '_blank', 'noopener,noreferrer');
       return;
     }
@@ -264,7 +266,7 @@ export const Chatbot: React.FC = () => {
     <>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => { if (!open) trackEvent('chatbot_open'); setOpen((v) => !v); }}
         aria-label={open ? 'Close chat' : 'Open chat'}
         aria-expanded={open}
         aria-hidden={navMenuOpen}
