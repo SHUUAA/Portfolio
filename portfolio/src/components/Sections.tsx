@@ -330,7 +330,7 @@ export const Sections: React.FC = () => {
             <div className="relative border-b-2 border-border px-6 md:px-8 py-6 flex flex-col gap-1">
               <span className="text-[9px] uppercase tracking-[0.3em] font-bold text-fg-subtle">Company</span>
               <span className="font-heavy text-4xl md:text-5xl uppercase tracking-tighter text-fg leading-none mt-1">
-                Polaris
+                Polaris Dev
               </span>
             </div>
 
@@ -353,7 +353,7 @@ export const Sections: React.FC = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
               </span>
               <span className="text-[9px] uppercase tracking-[0.3em] font-bold text-fg-subtle">Active</span>
-              <span className="ml-auto text-[9px] uppercase tracking-[0.25em] font-bold text-fg-subtle">Polaris</span>
+              <span className="ml-auto text-[9px] uppercase tracking-[0.25em] font-bold text-fg-subtle">Polaris Dev</span>
             </div>
           </div>
         </div>
@@ -777,7 +777,7 @@ export const Sections: React.FC = () => {
               </h2>
               <p className="mt-8 max-w-lg text-base md:text-lg font-medium text-fg-muted leading-snug">
                 Currently building AI-powered features and backend systems as an AI Engineer at
-                Polaris. Always open to discussing new innovations and collaborations.
+                Polaris Dev. Always open to discussing new innovations and collaborations.
               </p>
             </div>
           </div>

@@ -253,12 +253,12 @@ export const SKILLS = [
 
 export const EXPERIENCE = [
   {
-    company: 'Polaris',
+    company: 'Polaris Dev',
     role: 'Backend Developer & AI Engineer',
     period: 'Oct 2026 — Present',
     duration: 'Current',
     description:
-      'Designing and maintaining scalable server-side systems, RESTful APIs, and AI-powered features for Polaris. Building LLM integrations, intelligent automation pipelines, and data-driven backend services that power the platform.',
+      'Designing and maintaining scalable server-side systems, RESTful APIs, and AI-powered features for Polaris Dev. Building LLM integrations, intelligent automation pipelines, and data-driven backend services that power the platform.',
     location: 'Cebu, Philippines',
   },
   {

@@ -303,7 +303,7 @@ export const Hero: React.FC = () => {
       <div className="relative z-10 grid grid-cols-12 gap-0 border-t-2 border-border px-6 md:px-10 py-4">
         <div className="col-span-6 md:col-span-3 flex flex-col gap-0.5 text-[10px] uppercase tracking-[0.25em] font-bold text-fg-subtle min-w-0">
           <span>Currently</span>
-          <span className="text-fg truncate"><span className="md:hidden">AI Engineer</span><span className="hidden md:inline">AI Engineer · Polaris</span></span>
+          <span className="text-fg truncate"><span className="md:hidden">AI Engineer</span><span className="hidden md:inline">AI Engineer · Polaris Dev</span></span>
         </div>
         <div className="hidden md:flex col-span-3 flex-col gap-0.5 text-[10px] uppercase tracking-[0.25em] font-bold text-fg-subtle">
           <span>Selected works</span>

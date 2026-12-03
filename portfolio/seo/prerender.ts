@@ -27,7 +27,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/joshua-robert-rebadomia-980923312/
 const CV = '/Joshua_Rebadomia_CV_2026.pdf'
 const HEADLINE = 'AI Engineer, Data Analyst & Full-Stack Developer'
 const SUMMARY =
-  'Joshua Robert Rebadomia is an AI Engineer, Data Analyst and Full-Stack Developer based in Cebu City, Philippines, currently a Backend Developer & AI Engineer at Polaris. He builds agentic automation workflows, RAG chatbots, Power BI dashboards and report portals, IoT systems, and production web and mobile apps.'
+  'Joshua Robert Rebadomia is an AI Engineer, Data Analyst and Full-Stack Developer based in Cebu City, Philippines, currently a Backend Developer & AI Engineer at Polaris Dev. He builds agentic automation workflows, RAG chatbots, Power BI dashboards and report portals, IoT systems, and production web and mobile apps.'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -109,7 +109,7 @@ function llmsTxt() {
     '',
     '## Quick facts',
     '',
-    `- Role: Backend Developer & AI Engineer at Polaris (Oct 2026 to present)`,
+    `- Role: Backend Developer & AI Engineer at Polaris Dev (Oct 2026 to present)`,
     '- Location: Cebu City, Philippines',
     '- Focus: AI engineering, agentic automation, RAG chatbots, data analytics and Power BI, full-stack web and mobile development',
     '- Education: Cebu Institute of Technology - University',

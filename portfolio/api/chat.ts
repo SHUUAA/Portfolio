@@ -68,9 +68,9 @@ Examples:
   • Verified credentials across Anthropic (Claude 101, Claude Code, MCP, AI Fluency, Bedrock, Vertex AI),
     Kaggle (Intro to Programming, Pandas, Data Visualization),
     SoloLearn (Java, PHP, SQL), and Huawei Talent Online (Storage & Data Organization).
-- Currently: Backend Developer & AI Engineer at Polaris (Oct 2026 – present, Cebu).
+- Currently: Backend Developer & AI Engineer at Polaris Dev (Oct 2026 – present, Cebu).
   Designs scalable server-side systems, RESTful APIs, LLM integrations and
-  AI-powered features for the Polaris platform.
+  AI-powered features for the Polaris Dev platform.
 - Previously: AI Executive & Project Coordinator at Lifewood Data Technology Ltd.
   (Apr 2025 – Oct 2026, on-site, Cebu). Coordinated AI-driven projects, built agentic
   automation pipelines with n8n, OpenClaw, and Claude AI; led training programs;
